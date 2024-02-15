@@ -7,7 +7,3 @@ Traditional methods of video search heavily rely on metadata and manually genera
 This highlights the importance of accurately searching transcripts, as transcripts provide a textual representation of the spoken content within videos. Unlike metadata, transcripts offer a more comprehensive and detailed overview of the video's content, including dialogue, narration, and other spoken elements. By leveraging transcript data, it becomes possible to enhance the search experience by enabling users to locate specific information with greater accuracy and efficiency.
 
 In light of these challenges and the growing demand for efficient video content retrieval and analysis, there is a compelling need for innovative tools and systems that leverage transcript data to offer a more accurate and comprehensive search experience for users.
-
-
-# Transcript API
-[Transcript API](https://github.com/Script-Search/CSCE-482-ScriptSearch/wiki/Transcript-API)
