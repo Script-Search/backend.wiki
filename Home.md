@@ -1,3 +1,5 @@
+# Introduction
+
 With the exponential growth of online video platforms like YouTube, the accessibility and consumption of video content have surged dramatically. YouTube has an average of over 500 hours of video content uploaded every minute (YouTube Statistics 2024). Amidst this vast ocean of video data, the challenge of efficiently retrieving specific information within video content has become increasingly pressing.
 
 Traditional methods of video search heavily rely on metadata and manually generated annotations. However, these approaches often fall short in accurately capturing the nuances and details present in video content. Keyword-based search, for instance, may overlook relevant information due to the limitations of metadata and the inability to account for context within the video.
@@ -7,5 +9,5 @@ This highlights the importance of accurately searching transcripts, as transcrip
 In light of these challenges and the growing demand for efficient video content retrieval and analysis, there is a compelling need for innovative tools and systems that leverage transcript data to offer a more accurate and comprehensive search experience for users.
 
 
-## Transcript API
+# Transcript API
 [Transcript API](https://github.com/Script-Search/CSCE-482-ScriptSearch/wiki/Transcript-API)
