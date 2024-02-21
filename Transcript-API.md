@@ -4,10 +4,11 @@ The package has the following information in it:
 ```json
 {
     "channel_id": "string",
+    "channel_name": "string"
     "duration": "int32",
     "upload_date": "int64",
     "title": "string",
     "transcript": "string[]",
-    "timestamp": "int64[]"
+    "timestamp": "int32[]"
 }
 ```
