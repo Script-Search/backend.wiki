@@ -9,6 +9,6 @@ The package has the following information in it:
     "upload_date": "int64",
     "title": "string",
     "transcript": "string[]",
-    "timestamp": "int32[]"
+    "timestamps": "int32[]"
 }
 ```
