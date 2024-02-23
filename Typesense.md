@@ -1,38 +1,105 @@
-This will handle searching through the transcripts.  
-Its results will be placed in a Firebase Database where the [Transcript API](https://github.com/Script-Search/CSCE-482-ScriptSearch/wiki/Transcript-API) can parse the information.
+Typesense will automatically sync from Google Cloud Firestore and will be used to handle searching through the transcripts. 
 
-An example package it sends:
+Upon a successful search, the result looks something like this:
 ```json
 {
-	"document": {
-		"channel_id": "jawed",
-		"duration": 19,
-		"genre": "Entertainment",
-		"id": "jNQXAC9IVRw",
-		"title": "Me at the zoo",
-		"transcript": "All right, so here we are, in front of the elephants the cool thing about these guys is that they have really... really really long trunks and that's cool (baaaaaaaaaaahhh!!) and that's pretty much all there is to say All right, so here we are, in front of the elephants the cool thing about these guys is that they have really... really really long trunks and that's cool (baaaaaaaaaaahhh!!) and that's pretty much all there is to say",
-		"upload_date": 1114313512
-	},
-	"highlight": {
-		"transcript": {
-			"matched_tokens": ["elephant"],
-			"snippet": "in front of the <mark>elephant</mark>s the cool thing about"
-		}
-	},
-	"highlights": [
-		{
-			"field": "transcript",
-			"matched_tokens": ["elephant"],
-			"snippet": "in front of the <mark>elephant</mark>s the cool thing about"
-		}
-	],
-	"text_match": 578730089005449337,
-	"text_match_info": {
-		"best_field_score": "1108074561536",
-		"best_field_weight": 15,
-		"fields_matched": 1,
-		"score": "578730089005449337",
-		"tokens_matched": 1
-	}
+    "facet_counts": [],
+    "found": 1,
+    "hits": [
+      {
+        "document": {
+          "id": "0",
+          "timestamps": [
+            0,
+            5,
+            10,
+            15
+          ],
+          "transcripts": [
+            "What's up guys! We're back",
+            "with another Minecraft video",
+            "and today, we're playing Hunger",
+            "Games blah blah blah"
+          ],
+          "video_id": "video 1"
+        },
+        "highlight": {
+          "transcripts": [
+            {
+              "matched_tokens": [],
+              "snippet": "What's up guys! We're back"
+            },
+            {
+              "matched_tokens": [
+                "Minecraft"
+              ],
+              "snippet": "with another <mark>Minecraft</mark> video"
+            },
+            {
+              "matched_tokens": [],
+              "snippet": "and today, we're playing Hunger"
+            },
+            {
+              "matched_tokens": [],
+              "snippet": "Games blah blah blah"
+            }
+          ]
+        },
+        "highlights": [
+          {
+            "field": "transcripts",
+            "indices": [
+              1
+            ],
+            "matched_tokens": [
+              [
+                "Minecraft"
+              ]
+            ],
+            "snippets": [
+              "with another <mark>Minecraft</mark> video"
+            ]
+          }
+        ],
+        "text_match": 578730123365187705,
+        "text_match_info": {
+          "best_field_score": "1108091338752",
+          "best_field_weight": 15,
+          "fields_matched": 1,
+          "score": "578730123365187705",
+          "tokens_matched": 1
+        }
+      }
+    ],
+    "out_of": 2,
+    "page": 1,
+    "request_params": {
+      "collection_name": "transcripts",
+      "per_page": 10,
+      "q": "minecraft"
+    },
+    "search_cutoff": false,
+    "search_time_ms": 0
+}
+```
+
+The backend will parse this return and send a modified, more useful version to the frontend, which will look as follows:
+```json
+{
+    "hits": [
+        // first document where matches are found
+        {
+            "video_id": "",
+            "title": "",
+            "channel_id": "",
+            "channel_name": "",
+            "matches": [
+                { "snippet": "", "timestamp": 0},
+                { "snippet": "", "timestamp": 0},
+                { "snippet": "", "timestamp": 0},
+            ]
+        }
+        // more documents can go here
+    ]
 }
 ```
